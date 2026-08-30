@@ -25,7 +25,12 @@ BEGIN
 
   -- ── Always create the profiles row ──
   INSERT INTO public.profiles (id, full_name, email, phone, role)
-  VALUES (NEW.id, _full_name, _email, _phone, _role);
+  VALUES (NEW.id, _full_name, _email, _phone, _role)
+  ON CONFLICT (id) DO UPDATE SET
+    full_name = EXCLUDED.full_name,
+    email = EXCLUDED.email,
+    phone = EXCLUDED.phone,
+    role = EXCLUDED.role;
 
   -- ── Agent: also create an agents row ──
   IF _role = 'agent' THEN
@@ -48,7 +53,8 @@ BEGIN
         ARRAY(SELECT jsonb_array_elements_text(_meta->'languages')),
         ARRAY['English']::text[]
       )
-    );
+    )
+    ON CONFLICT DO NOTHING;
   END IF;
 
   -- ── Developer: also create a developers row ──
@@ -68,7 +74,8 @@ BEGIN
         ARRAY(SELECT jsonb_array_elements_text(_meta->'specialties')),
         '{}'::text[]
       )
-    );
+    )
+    ON CONFLICT DO NOTHING;
   END IF;
 
   RETURN NEW;
