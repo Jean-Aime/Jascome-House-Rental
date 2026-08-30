@@ -1,31 +1,35 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { createClient } from '@supabase/supabase-js';
+import { supabase } from '@/supabase';
 import { BlogDetailPage } from './blog-detail';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
 async function getPost(slug: string) {
-  const { data } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .maybeSingle();
-  return data;
+  try {
+    const { data } = await supabase
+      .from('blog_posts')
+      .select('*')
+      .eq('slug', slug)
+      .eq('status', 'published')
+      .maybeSingle();
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 async function getRelatedPosts(currentId: string) {
-  const { data } = await supabase
-    .from('blog_posts')
-    .select('id, title, slug, excerpt, image_url, published_at, created_at')
-    .eq('status', 'published')
-    .neq('id', currentId)
-    .order('published_at', { ascending: false })
-    .limit(3);
-  return data ?? [];
+  try {
+    const { data } = await supabase
+      .from('blog_posts')
+      .select('id, title, slug, excerpt, image_url, published_at, created_at')
+      .eq('status', 'published')
+      .neq('id', currentId)
+      .order('published_at', { ascending: false })
+      .limit(3);
+    return data ?? [];
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({

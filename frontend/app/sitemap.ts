@@ -1,11 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { createClient } from '@supabase/supabase-js';
+import { supabase } from '@/supabase';
 
 const BASE_URL = 'https://rwandaprop.rw';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -24,8 +22,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Dynamic pages from Supabase
   try {
-    const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
     // Properties
     const { data: properties } = await supabase
       .from('properties')
