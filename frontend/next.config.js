@@ -1,7 +1,18 @@
+const path = require('path');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
+  },
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@': path.resolve(__dirname),
+      '@/Backend': path.resolve(__dirname, '../backend/Backend'),
+      '@/lib': path.resolve(__dirname, '../backend/lib'),
+    };
+    return config;
   },
   images: {
     unoptimized: true,
