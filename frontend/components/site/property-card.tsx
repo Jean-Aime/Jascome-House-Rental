@@ -7,14 +7,20 @@ import { cn } from '@/utils';
 import { formatPrice, formatNumber } from '@/utils';
 import type { Property } from '@/types';
 import { Badge } from '@/components/ui/badge';
-import { Heart, BedDouble, Bath, Maximize, MapPin, Eye, CheckCircle2 } from 'lucide-react';
+import { Heart, BedDouble, Bath, Maximize, MapPin, Eye, CheckCircle2, Home } from 'lucide-react';
 
 export function PropertyCard({ property, className, priority }: { property: Property; className?: string; priority?: boolean }) {
   const [liked, setLiked] = useState(false);
   return (
     <Link href={`/property/${property.slug}`} className={cn('group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-soft transition-all duration-500 ease-smooth hover:shadow-float hover:-translate-y-1', className)}>
       <div className="relative aspect-[4/3] overflow-hidden">
-        <Image src={property.images[0]?.url ?? ''} alt={property.images[0]?.alt ?? property.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" priority={priority} />
+        {property.images[0]?.url ? (
+          <Image src={property.images[0].url} alt={property.images[0].alt ?? property.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" priority={priority} />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-700">
+            <Home className="h-12 w-12 text-slate-300 dark:text-slate-600" />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
           <Badge variant="secondary" className={cn('backdrop-blur-md border-none text-xs font-semibold', property.status === 'for-sale' ? 'bg-white/90 text-slate-900' : 'bg-emerald-500/90 text-white')}>{property.status === 'for-sale' ? 'For Sale' : 'For Rent'}</Badge>

@@ -454,7 +454,11 @@ export default function PropertyDetailsPage({ params }: { params: { slug: string
             <ChevronLeft className="h-6 w-6" />
           </button>
           <div className="relative h-[80vh] w-[85vw] max-w-5xl">
-            <Image src={property.images[activeImage]?.url ?? ''} alt={property.images[activeImage]?.alt ?? property.title} fill sizes="85vw" className="object-contain" />
+            {property.images[activeImage]?.url ? (
+              <Image src={property.images[activeImage].url} alt={property.images[activeImage]?.alt ?? property.title} fill sizes="85vw" className="object-contain" />
+            ) : (
+              <div className="flex h-full items-center justify-center bg-slate-800 text-slate-400 rounded-2xl">No image available</div>
+            )}
           </div>
           <button className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors" onClick={(e) => { e.stopPropagation(); setActiveImage((p) => p === property.images.length - 1 ? 0 : p + 1); }}>
             <ChevronRight className="h-6 w-6" />

@@ -824,20 +824,27 @@ export async function uploadVerificationDocument(userId: string, file: File, doc
   return { error: dbError?.message ?? null };
 }
 
+function getPublicStorageUrl(bucket: string, path: string): string {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
+  if (!base) return '';
+  // Ensure /public/ is in the path — Supabase getPublicUrl sometimes omits it
+  return `${base}/storage/v1/object/public/${bucket}/${path}`;
+}
+
 export async function uploadPropertyImage(userId: string, file: File): Promise<{ error: string | null; url: string | null }> {
   const ext = file.name.split('.').pop() ?? 'jpg';
   const filePath = `properties/${userId}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
   try {
     const { error: uploadError } = await supabase.storage.from('property-images').upload(filePath, file, { cacheControl: '3600', upsert: false });
     if (uploadError) {
-      // If bucket doesn't exist, provide a clear error
       if (uploadError.message?.includes('Bucket not found') || uploadError.message?.includes('404')) {
-        return { error: 'Storage bucket not configured. Please contact admin to set up image storage.', url: null };
+        return { error: 'Storage bucket not configured. Please run the database migration first.', url: null };
       }
       return { error: uploadError.message, url: null };
     }
-    const { data: urlData } = supabase.storage.from('property-images').getPublicUrl(filePath);
-    return { error: null, url: urlData.publicUrl };
+    // Build URL manually to guarantee /public/ segment
+    const url = getPublicStorageUrl('property-images', filePath);
+    return { error: null, url };
   } catch (err) {
     return { error: 'Failed to upload image. Please try again.', url: null };
   }
