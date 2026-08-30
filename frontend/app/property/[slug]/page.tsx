@@ -43,6 +43,48 @@ export default function PropertyDetailsPage({ params }: { params: { slug: string
   const [messageSubmitting, setMessageSubmitting] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
 
+  // Dynamic page title — must be BEFORE any early returns
+  useEffect(() => {
+    if (property) {
+      document.title = `${property.title} | Rwanda Digital Property Marketplace`;
+    }
+  }, [property]);
+
+  // JSON-LD structured data — must be BEFORE any early returns
+  const jsonLd = useMemo(() => {
+    if (!property) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'RealEstateListing',
+      name: property.title,
+      description: property.description || undefined,
+      url: typeof window !== 'undefined' ? window.location.href : undefined,
+      image: property.images[0]?.url || undefined,
+      offers: {
+        '@type': 'Offer',
+        price: property.price,
+        priceCurrency: property.currency || 'RWF',
+        availability: 'https://schema.org/InStock',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: property.sector || undefined,
+        addressRegion: property.district || undefined,
+        addressCountry: 'RW',
+      },
+      ...(property.bedrooms > 0 ? { numberOfRooms: property.bedrooms } : {}),
+      ...(agent ? {
+        agent: {
+          '@type': 'RealEstateAgent',
+          name: agent.name,
+          ...(agent.email ? { email: agent.email } : {}),
+          ...(agent.phone ? { telephone: agent.phone } : {}),
+          ...(agent.agency ? { worksFor: { '@type': 'Organization', name: agent.agency } } : {}),
+        },
+      } : {}),
+    };
+  }, [property, agent]);
+
   useEffect(() => {
     (async () => {
       let prop = await fetchPropertyBySlug(slug);
@@ -187,55 +229,13 @@ export default function PropertyDetailsPage({ params }: { params: { slug: string
   const features = [
     { icon: BedDouble, label: 'Bedrooms', value: String(property.bedrooms), show: property.bedrooms > 0 },
     { icon: Bath, label: 'Bathrooms', value: String(property.bathrooms), show: property.bathrooms > 0 },
-    { icon: Maximize, label: 'Land Size', value: `${property.landSize} m²`, show: property.landSize > 0 },
+    { icon: Maximize, label: 'Land Size', value: `${property.landSize} m\u00b2`, show: property.landSize > 0 },
     { icon: Car, label: 'Parking', value: String(property.parking), show: property.parking > 0 },
     { icon: Sofa, label: 'Furnished', value: property.furnished ? 'Yes' : 'No', show: true },
     { icon: ShieldCheck, label: 'Security', value: property.security ? 'Yes' : 'No', show: true },
     { icon: TreePalm, label: 'Garden', value: property.garden ? 'Yes' : 'No', show: true },
     { icon: Waves, label: 'Pool', value: property.pool ? 'Yes' : 'No', show: true },
   ].filter((f) => f.show);
-
-  // Dynamic page title
-  useEffect(() => {
-    if (property) {
-      document.title = `${property.title} | Rwanda Digital Property Marketplace`;
-    }
-  }, [property]);
-
-  // JSON-LD structured data
-  const jsonLd = useMemo(() => {
-    if (!property) return null;
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'RealEstateListing',
-      name: property.title,
-      description: property.description || undefined,
-      url: typeof window !== 'undefined' ? window.location.href : undefined,
-      image: property.images[0]?.url || undefined,
-      offers: {
-        '@type': 'Offer',
-        price: property.price,
-        priceCurrency: property.currency || 'RWF',
-        availability: 'https://schema.org/InStock',
-      },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: property.sector || undefined,
-        addressRegion: property.district || undefined,
-        addressCountry: 'RW',
-      },
-      ...(property.bedrooms > 0 ? { numberOfRooms: property.bedrooms } : {}),
-      ...(agent ? {
-        agent: {
-          '@type': 'RealEstateAgent',
-          name: agent.name,
-          ...(agent.email ? { email: agent.email } : {}),
-          ...(agent.phone ? { telephone: agent.phone } : {}),
-          ...(agent.agency ? { worksFor: { '@type': 'Organization', name: agent.agency } } : {}),
-        },
-      } : {}),
-    };
-  }, [property, agent]);
 
   return (
     <>
