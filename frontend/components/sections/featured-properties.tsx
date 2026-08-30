@@ -9,7 +9,7 @@ import type { Property } from '@/types';
 
 export function FeaturedProperties({ properties, title = 'Featured Properties', subtitle = 'Hand-picked premium listings from our verified agents across Rwanda', viewAllHref = '/buy?filter=featured' }: { properties: Property[]; title?: string; subtitle?: string; viewAllHref?: string }) {
   return (
-    <section className="py-20 lg:py-24 bg-slate-50 dark:bg-slate-900/50">
+    <section className="py-14 lg:py-18 bg-slate-50 dark:bg-slate-900/50">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>

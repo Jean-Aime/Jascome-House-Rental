@@ -317,9 +317,23 @@ export async function createNotification(input: {
 }
 
 export async function fetchAppointments(userId: string) {
-  const { data, error } = await supabase.from('appointments').select('*, properties(title, slug, district, sector, images), profiles!appointments_user_id_fkey(full_name, avatar_url)').eq('user_id', userId).order('date', { ascending: false });
+  const { data, error } = await supabase
+    .from('appointments')
+    .select('*, properties(title, slug, district, sector, images)')
+    .eq('user_id', userId)
+    .order('date', { ascending: false });
   if (error || !data) return [];
-  return data;
+  // Fetch requester profiles separately (avoids FK dependency)
+  const userIds = Array.from(new Set(data.map((a: any) => a.user_id).filter(Boolean)));
+  let profileMap = new Map<string, { full_name: string; avatar_url: string | null; email: string | null }>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await supabase
+      .from('profiles')
+      .select('id, full_name, avatar_url, email')
+      .in('id', userIds);
+    profileMap = new Map((profiles ?? []).map((p: any) => [p.id, p]));
+  }
+  return data.map((a: any) => ({ ...a, profiles: profileMap.get(a.user_id) ?? null }));
 }
 
 // Fetch appointments where the user owns the property (incoming requests)
@@ -329,11 +343,21 @@ export async function fetchIncomingAppointments(userId: string) {
   const propertyIds = userProperties.map((p) => p.id);
   const { data, error } = await supabase
     .from('appointments')
-    .select('*, properties(title, slug, district, sector, images), profiles!appointments_user_id_fkey(full_name, avatar_url, email)')
+    .select('*, properties(title, slug, district, sector, images)')
     .in('property_id', propertyIds)
     .order('date', { ascending: false });
   if (error || !data) return [];
-  return data;
+  // Fetch requester profiles separately (avoids FK dependency)
+  const userIds = Array.from(new Set(data.map((a: any) => a.user_id).filter(Boolean)));
+  let profileMap = new Map<string, { full_name: string; avatar_url: string | null; email: string | null }>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await supabase
+      .from('profiles')
+      .select('id, full_name, avatar_url, email')
+      .in('id', userIds);
+    profileMap = new Map((profiles ?? []).map((p: any) => [p.id, p]));
+  }
+  return data.map((a: any) => ({ ...a, profiles: profileMap.get(a.user_id) ?? null }));
 }
 
 export async function updateAppointmentStatus(
@@ -1583,4 +1607,256 @@ export async function sendEmail(type: EmailType, params: EmailParams): Promise<{
     console.error('[sendEmail] Failed:', err);
     return { error: null };
   }
+}
+
+// ============================================================================
+// Property Seeker: Inquiry to Property Owner
+// ============================================================================
+
+export async function createSeekerInquiry(input: {
+  userId: string;
+  propertyId: string;
+  recipientId: string;
+  message: string;
+  contactPhone?: string;
+  contactEmail?: string;
+  interestType: 'buy' | 'rent';
+}): Promise<{ error: string | null }> {
+  // Create the inquiry
+  const { error } = await supabase.from('inquiries').insert({
+    property_id: input.propertyId,
+    user_id: input.userId,
+    recipient_id: input.recipientId,
+    type: input.interestType === 'buy' ? 'purchase' : 'rental',
+    message: input.message,
+    contact_phone: input.contactPhone ?? null,
+    contact_email: input.contactEmail ?? null,
+  });
+
+  if (!error) {
+    // Notify the property owner about the inquiry
+    const [{ data: property }, { data: seekerProfile }, { data: ownerProfile }] = await Promise.all([
+      supabase.from('properties').select('title, slug').eq('id', input.propertyId).maybeSingle(),
+      supabase.from('profiles').select('full_name, email, phone').eq('id', input.userId).maybeSingle(),
+      supabase.from('profiles').select('full_name, email').eq('id', input.recipientId).maybeSingle(),
+    ]);
+
+    const propertyTitle = property?.title ?? 'Property';
+    const propertySlug = property?.slug ?? '';
+    const seekerName = seekerProfile?.full_name ?? 'A user';
+    const seekerEmail = seekerProfile?.email ?? '';
+    const seekerPhone = seekerProfile?.phone ?? '';
+
+    // Notify the property owner
+    if (input.recipientId) {
+      await createNotification({
+        userId: input.recipientId,
+        type: 'message.new',
+        title: `New ${input.interestType === 'buy' ? 'purchase' : 'rental'} inquiry`,
+        body: `${seekerName} is interested in your property "${propertyTitle}". They want to ${input.interestType === 'buy' ? 'buy' : 'rent'} it.`,
+        link: propertySlug ? `/property/${propertySlug}` : '/dashboard/messages',
+      });
+    }
+
+    // Notify all platform admins so they can follow up about payment
+    const { data: adminProfiles } = await supabase
+      .from('profiles')
+      .select('id, email, full_name')
+      .eq('role', 'admin');
+
+    if (adminProfiles && adminProfiles.length > 0) {
+      for (const admin of adminProfiles) {
+        await createNotification({
+          userId: admin.id,
+          type: 'system',
+          title: `New property inquiry — follow up required`,
+          body: `${seekerName} (${seekerEmail || seekerPhone || 'no contact'}) wants to ${input.interestType === 'buy' ? 'buy' : 'rent'} "${propertyTitle}". Please follow up about platform fees and payment.`,
+          link: '/admin/contacts',
+        });
+      }
+
+      // Send email to admin(s)
+      if (ownerProfile?.email) {
+        sendEmail('inquiry_received', {
+          to: ownerProfile.email,
+          agentName: ownerProfile.full_name ?? 'there',
+          propertyTitle,
+          senderName: seekerName,
+        });
+      }
+    }
+
+    // Also notify the seeker that their inquiry was sent
+    await createNotification({
+      userId: input.userId,
+      type: 'system',
+      title: 'Inquiry sent successfully',
+      body: `Your ${input.interestType === 'buy' ? 'purchase' : 'rental'} inquiry for "${propertyTitle}" has been sent. Our team will follow up with you shortly.`,
+      link: propertySlug ? `/property/${propertySlug}` : '/dashboard',
+    });
+  }
+
+  return { error: error?.message ?? null };
+}
+
+// ============================================================================
+// Seeker Dashboard Stats
+// ============================================================================
+
+export async function fetchSeekerStats(userId: string) {
+  const [favRes, inqRes, aptRes] = await Promise.all([
+    supabase.from('favorites').select('id').eq('user_id', userId),
+    supabase.from('inquiries').select('id, type, created_at').eq('user_id', userId),
+    supabase.from('appointments').select('id, date, status').eq('user_id', userId),
+  ]);
+
+  const inquiries = inqRes.data ?? [];
+  const appointments = aptRes.data ?? [];
+
+  return {
+    totalFavorites: favRes.data?.length ?? 0,
+    totalInquiries: inquiries.length,
+    upcomingAppointments: appointments.filter((a) => new Date(a.date) >= new Date() && a.status !== 'cancelled').length,
+  };
+}
+
+// ============================================================================
+// Developer Panel Queries
+// ============================================================================
+
+export async function fetchDeveloperStats(userId: string) {
+  const [propertiesRes, favRes, aptRes, inqRes, msgRes] = await Promise.all([
+    supabase.from('properties').select('id, views, status, price, currency, created_at').eq('user_id', userId),
+    supabase.from('favorites').select('id, property_id').in('property_id', (
+      // Sub-query: get user's property IDs
+      (await supabase.from('properties').select('id').eq('user_id', userId)).data?.map((p) => p.id) ?? []
+    )),
+    supabase.from('appointments').select('id, date, status, property_id').in('property_id', (
+      (await supabase.from('properties').select('id').eq('user_id', userId)).data?.map((p) => p.id) ?? []
+    )),
+    supabase.from('inquiries').select('id, type, created_at, property_id').in('property_id', (
+      (await supabase.from('properties').select('id').eq('user_id', userId)).data?.map((p) => p.id) ?? []
+    )),
+    supabase.from('messages').select('id, read').or(`user_id.eq.${userId},recipient_id.eq.${userId}`),
+  ]);
+
+  const properties = propertiesRes.data ?? [];
+  const totalViews = properties.reduce((sum, p) => sum + (Number(p.views) || 0), 0);
+  const unreadMessages = (msgRes.data ?? []).filter((m) => !m.read).length;
+  const upcomingAppointments = (aptRes.data ?? []).filter((a) => new Date(a.date) >= new Date() && a.status !== 'cancelled').length;
+
+  return {
+    totalProperties: properties.length,
+    totalViews,
+    totalFavorites: favRes.data?.length ?? 0,
+    totalInquiries: (inqRes.data ?? []).length,
+    upcomingAppointments,
+    unreadMessages,
+    properties,
+  };
+}
+
+export async function fetchDeveloperLeads(userId: string) {
+  // Get all property IDs owned by this developer
+  const { data: props } = await supabase.from('properties').select('id').eq('user_id', userId);
+  const propertyIds = props?.map((p) => p.id) ?? [];
+  if (propertyIds.length === 0) return [];
+
+  const { data, error } = await supabase
+    .from('inquiries')
+    .select('id, type, message, contact_phone, contact_email, created_at, property_id, user_id, properties(title, slug, district)')
+    .in('property_id', propertyIds)
+    .order('created_at', { ascending: false });
+  if (error || !data) return [];
+
+  // Fetch user profiles for the leads
+  const userIds = Array.from(new Set(data.map((i: any) => i.user_id).filter(Boolean)));
+  let profileMap = new Map<string, { full_name: string; email: string; phone: string | null; avatar_url: string | null }>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await supabase.from('profiles').select('id, full_name, email, phone, avatar_url').in('id', userIds);
+    profileMap = new Map((profiles ?? []).map((p) => [p.id, p]));
+  }
+
+  return data.map((i: any) => ({
+    ...i,
+    userProfile: profileMap.get(i.user_id) ?? null,
+  }));
+}
+
+export async function fetchDeveloperProjectStats(userId: string) {
+  const { data: properties } = await supabase
+    .from('properties')
+    .select('id, status, views, price, created_at')
+    .eq('user_id', userId);
+
+  if (!properties || properties.length === 0) {
+    return { totalProjects: 0, totalUnits: 0, forSale: 0, forRent: 0, totalViews: 0 };
+  }
+
+  return {
+    totalProjects: 1, // Developer entity is one project/company
+    totalUnits: properties.length,
+    forSale: properties.filter((p) => p.status === 'for-sale').length,
+    forRent: properties.filter((p) => p.status === 'for-rent').length,
+    totalViews: properties.reduce((sum, p) => sum + (Number(p.views) || 0), 0),
+  };
+}
+
+// ============================================================================
+// Agent Panel Queries
+// ============================================================================
+
+export async function fetchAgentStats(userId: string) {
+  const [propertiesRes, favRes, aptRes, msgRes, revRes] = await Promise.all([
+    supabase.from('properties').select('id, views, status, price, currency, created_at').eq('user_id', userId),
+    supabase.from('favorites').select('id').in('property_id', (
+      (await supabase.from('properties').select('id').eq('user_id', userId)).data?.map((p) => p.id) ?? []
+    )),
+    supabase.from('appointments').select('id, date, status').eq('user_id', userId),
+    supabase.from('messages').select('id, read').or(`user_id.eq.${userId},recipient_id.eq.${userId}`),
+    supabase.from('reviews').select('id, rating').eq('agent_id', userId).eq('published', true),
+  ]);
+
+  const properties = propertiesRes.data ?? [];
+  const totalViews = properties.reduce((sum, p) => sum + (Number(p.views) || 0), 0);
+  const reviews = revRes.data ?? [];
+  const avgRating = reviews.length > 0 ? reviews.reduce((sum, r) => sum + (r.rating ?? 0), 0) / reviews.length : 0;
+  const unreadMessages = (msgRes.data ?? []).filter((m) => !m.read).length;
+  const upcomingAppointments = (aptRes.data ?? []).filter((a) => new Date(a.date) >= new Date() && a.status !== 'cancelled').length;
+
+  return {
+    totalListings: properties.length,
+    totalViews,
+    totalFavorites: favRes.data?.length ?? 0,
+    avgRating: Math.round(avgRating * 10) / 10,
+    totalReviews: reviews.length,
+    upcomingAppointments,
+    unreadMessages,
+  };
+}
+
+export async function fetchAgentClients(userId: string) {
+  // Get all property IDs owned by this agent
+  const { data: props } = await supabase.from('properties').select('id').eq('user_id', userId);
+  const propertyIds = props?.map((p) => p.id) ?? [];
+  if (propertyIds.length === 0) return [];
+
+  const { data, error } = await supabase
+    .from('inquiries')
+    .select('id, type, message, created_at, user_id, properties(title, slug)')
+    .in('property_id', propertyIds)
+    .order('created_at', { ascending: false });
+  if (error || !data) return [];
+
+  const userIds = Array.from(new Set(data.map((i: any) => i.user_id).filter(Boolean)));
+  let profileMap = new Map<string, { full_name: string; email: string; phone: string | null; avatar_url: string | null }>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await supabase.from('profiles').select('id, full_name, email, phone, avatar_url').in('id', userIds);
+    profileMap = new Map((profiles ?? []).map((p) => [p.id, p]));
+  }
+
+  return data.map((i: any) => ({
+    ...i,
+    userProfile: profileMap.get(i.user_id) ?? null,
+  }));
 }

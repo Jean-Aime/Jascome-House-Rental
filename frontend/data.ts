@@ -59,13 +59,13 @@ export function getAgentById(id: string) { return agents.find((a) => a.id === id
 export function getSimilarProperties(property: Property, limit = 3) { return properties.filter((p) => p.id !== property.id && p.type === property.type).slice(0, limit); }
 
 export const propertyTypes = [
-  { value: 'apartment', label: 'Apartment', icon: 'Building2' },
-  { value: 'house', label: 'House', icon: 'Home' },
-  { value: 'villa', label: 'Villa', icon: 'Castle' },
-  { value: 'land', label: 'Land', icon: 'Map' },
-  { value: 'commercial', label: 'Commercial', icon: 'Store' },
-  { value: 'office', label: 'Office', icon: 'Briefcase' },
-  { value: 'studio', label: 'Studio', icon: 'DoorOpen' },
+  { value: 'apartment', label: 'Apartment', icon: 'Building2', image: px(1571460), count: 248 },
+  { value: 'house', label: 'House', icon: 'Home', image: px(1396122), count: 186 },
+  { value: 'villa', label: 'Villa', icon: 'Castle', image: px(106399), count: 94 },
+  { value: 'land', label: 'Land', icon: 'Map', image: px(440731), count: 127 },
+  { value: 'commercial', label: 'Commercial', icon: 'Store', image: px(380769), count: 73 },
+  { value: 'office', label: 'Office', icon: 'Briefcase', image: px(1170499), count: 56 },
+  { value: 'studio', label: 'Studio', icon: 'DoorOpen', image: px(1571453), count: 41 },
 ];
 
 export const districts = ['Kigali', 'Gasabo', 'Kicukiro', 'Nyarugenge', 'Western', 'Eastern', 'Northern', 'Southern'];

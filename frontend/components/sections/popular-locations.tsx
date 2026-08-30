@@ -8,7 +8,7 @@ import { MapPin } from 'lucide-react';
 
 export function PopularLocations() {
   return (
-    <section className="py-20 lg:py-24">
+    <section className="py-14 lg:py-18">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">Explore Areas</p>

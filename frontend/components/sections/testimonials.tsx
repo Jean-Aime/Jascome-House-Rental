@@ -6,7 +6,7 @@ import { Star, Quote } from 'lucide-react';
 
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   return (
-    <section className="py-20 lg:py-24 bg-slate-50 dark:bg-slate-900/50">
+    <section className="py-14 lg:py-18 bg-slate-50 dark:bg-slate-900/50">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">Client Stories</p>

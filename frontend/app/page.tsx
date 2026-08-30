@@ -9,24 +9,17 @@ import { VerifiedAgents } from '@/components/sections/verified-agents';
 import { FeaturedDevelopers } from '@/components/sections/featured-developers';
 import { Testimonials } from '@/components/sections/testimonials';
 import { CTASection } from '@/components/sections/cta-section';
-import { fetchFeaturedProperties, fetchLatestProperties, fetchAgents, fetchDevelopers, fetchTestimonials } from '@/queries';
 import { properties as fallbackProperties, agents as fallbackAgents, developers as fallbackDevelopers, testimonials as fallbackTestimonials } from '@/data';
 
-export default async function Home() {
-  let featured = await fetchFeaturedProperties();
-  if (featured.length === 0) featured = fallbackProperties.filter((p) => p.featured);
+export default function Home() {
+  // Featured Properties = for-sale only
+  const featured = fallbackProperties.filter((p) => p.status === 'for-sale').slice(0, 6);
 
-  let latest = await fetchLatestProperties(6);
-  if (latest.length === 0) latest = [...fallbackProperties].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 6);
-
-  let agents = await fetchAgents();
-  if (agents.length === 0) agents = fallbackAgents;
-
-  let developers = await fetchDevelopers();
-  if (developers.length === 0) developers = fallbackDevelopers;
-
-  let testimonials = await fetchTestimonials();
-  if (testimonials.length === 0) testimonials = fallbackTestimonials;
+  // Latest Listings = for-rent only
+  const latest = [...fallbackProperties]
+    .filter((p) => p.status === 'for-rent')
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 6);
 
   return (
     <>
@@ -34,18 +27,23 @@ export default async function Home() {
       <main>
         <HeroSection />
         <PropertyCategories />
-        <FeaturedProperties properties={featured} />
+        <FeaturedProperties
+          properties={featured}
+          title="Featured Properties"
+          subtitle="Hand-picked premium listings from our verified agents across Rwanda"
+          viewAllHref="/buy?filter=featured"
+        />
         <PopularLocations />
         <MarketStats />
-        <VerifiedAgents agents={agents} />
-        <FeaturedDevelopers developers={developers} />
+        <VerifiedAgents agents={fallbackAgents} />
+        <FeaturedDevelopers developers={fallbackDevelopers} />
         <FeaturedProperties
           properties={latest}
-          title="Latest Listings"
-          subtitle="The newest properties added to our marketplace, fresh from verified sellers"
-          viewAllHref="/buy?sort=newest"
+          title="Latest Rentals"
+          subtitle="Fresh rental listings added by verified landlords and agents"
+          viewAllHref="/rent?sort=newest"
         />
-        <Testimonials testimonials={testimonials} />
+        <Testimonials testimonials={fallbackTestimonials} />
         <CTASection />
       </main>
       <Footer />
