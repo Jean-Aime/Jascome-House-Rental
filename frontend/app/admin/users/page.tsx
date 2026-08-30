@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { AdminShell } from '@/Frontend/components/admin/admin-shell';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Input } from '@/Frontend/components/ui/input';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Frontend/components/ui/select';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { AdminShell } from '@/components/admin/admin-shell';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
 import { fetchAdminUsers, toggleUserSuspension } from '@/Backend/queries';
 import { Search, ShieldCheck, Ban, CheckCircle2 } from 'lucide-react';
 

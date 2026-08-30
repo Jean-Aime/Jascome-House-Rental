@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { Button } from '@/Frontend/components/ui/button';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Textarea } from '@/Frontend/components/ui/textarea';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Card, CardContent } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
 import { createContactMessage } from '@/Backend/queries';
 import { MapPin, Phone, Mail, Clock, CheckCircle2, Loader2 } from 'lucide-react';
 

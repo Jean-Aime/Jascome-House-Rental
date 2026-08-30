@@ -3,14 +3,14 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/Backend/supabase';
-import { timeAgo } from '@/Frontend/utils';
+import { timeAgo } from '@/utils';
 import { BookOpen, Calendar, ArrowRight, User } from 'lucide-react';
 
 interface BlogPost {

@@ -3,16 +3,16 @@
 import { useState, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Button } from '@/Frontend/components/ui/button';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Textarea } from '@/Frontend/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Frontend/components/ui/select';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
 import { createPropertyListing, uploadPropertyImage } from '@/Backend/queries';
 import {
   Home, DollarSign, Bed, MapPin, Camera, CheckCircle2, Upload,

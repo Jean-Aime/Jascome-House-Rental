@@ -1,14 +1,14 @@
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { HeroSection } from '@/Frontend/components/sections/hero-section';
-import { PropertyCategories } from '@/Frontend/components/sections/property-categories';
-import { FeaturedProperties } from '@/Frontend/components/sections/featured-properties';
-import { PopularLocations } from '@/Frontend/components/sections/popular-locations';
-import { MarketStats } from '@/Frontend/components/sections/market-stats';
-import { VerifiedAgents } from '@/Frontend/components/sections/verified-agents';
-import { FeaturedDevelopers } from '@/Frontend/components/sections/featured-developers';
-import { Testimonials } from '@/Frontend/components/sections/testimonials';
-import { CTASection } from '@/Frontend/components/sections/cta-section';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { HeroSection } from '@/components/sections/hero-section';
+import { PropertyCategories } from '@/components/sections/property-categories';
+import { FeaturedProperties } from '@/components/sections/featured-properties';
+import { PopularLocations } from '@/components/sections/popular-locations';
+import { MarketStats } from '@/components/sections/market-stats';
+import { VerifiedAgents } from '@/components/sections/verified-agents';
+import { FeaturedDevelopers } from '@/components/sections/featured-developers';
+import { Testimonials } from '@/components/sections/testimonials';
+import { CTASection } from '@/components/sections/cta-section';
 import { fetchFeaturedProperties, fetchLatestProperties, fetchAgents, fetchDevelopers, fetchTestimonials } from '@/Backend/queries';
 import { properties as fallbackProperties, agents as fallbackAgents, developers as fallbackDevelopers, testimonials as fallbackTestimonials } from '@/Backend/data';
 

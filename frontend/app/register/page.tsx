@@ -3,17 +3,17 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useAuth } from '@/Frontend/contexts/auth-context';
+import { useAuth } from '@/contexts/auth-context';
 import { supabase } from '@/Backend/supabase';
 import { createPropertyListing, uploadPropertyImage } from '@/Backend/queries';
-import { slugify } from '@/Frontend/utils';
-import { Button } from '@/Frontend/components/ui/button';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Textarea } from '@/Frontend/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Frontend/components/ui/select';
-import { Checkbox } from '@/Frontend/components/ui/checkbox';
-import { cn } from '@/Frontend/utils';
+import { slugify } from '@/utils';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { cn } from '@/utils';
 import {
   Building2, Mail, Lock, User, Eye, EyeOff,
   ArrowRight, ArrowLeft, Home, Briefcase,

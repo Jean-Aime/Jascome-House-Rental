@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { PropertyCard } from '@/Frontend/components/site/property-card';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/Frontend/components/ui/avatar';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { useAuth } from '@/Frontend/contexts/auth-context';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { PropertyCard } from '@/components/site/property-card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/contexts/auth-context';
 import { fetchUserStats, fetchRecentMessages, fetchUpcomingAppointments, fetchUserProperties } from '@/Backend/queries';
-import type { Property } from '@/Frontend/types';
+import type { Property } from '@/types';
 import { Home, Eye, Heart, Calendar, MessageSquare, Plus, ArrowRight, Inbox } from 'lucide-react';
 
 interface Stats {

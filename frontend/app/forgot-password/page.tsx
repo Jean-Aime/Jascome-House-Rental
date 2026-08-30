@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/Backend/supabase';
-import { Button } from '@/Frontend/components/ui/button';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent } from '@/components/ui/card';
 import { Building2, Mail, ArrowLeft, CheckCircle2, Loader2, KeyRound } from 'lucide-react';
 
 export default function ForgotPasswordPage() {

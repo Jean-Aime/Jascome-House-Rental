@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/Frontend/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 import Link from 'next/link';
 

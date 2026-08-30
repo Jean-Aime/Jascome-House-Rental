@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { PropertyCard } from '@/Frontend/components/site/property-card';
-import { Button } from '@/Frontend/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Frontend/components/ui/select';
-import { Pagination } from '@/Frontend/components/ui/pagination';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { PropertyCard } from '@/components/site/property-card';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Pagination } from '@/components/ui/pagination';
 import { propertyTypes, districts } from '@/Backend/data';
 import { fetchPropertiesPaginated } from '@/Backend/queries';
-import type { Property } from '@/Frontend/types';
+import type { Property } from '@/types';
 import { Home, Search, X, Loader2 } from 'lucide-react';
 
 const sortOptions = [{ value: 'newest', label: 'Newest First' }, { value: 'price-low', label: 'Price: Low to High' }, { value: 'price-high', label: 'Price: High to Low' }];

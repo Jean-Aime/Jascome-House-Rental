@@ -2,15 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Separator } from '@/Frontend/components/ui/separator';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/Frontend/components/ui/dialog';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
 import { fetchUserSubscription, createCheckoutSession, cancelSubscription } from '@/Backend/queries';
 import type { PlanId, Subscription } from '@/Backend/queries';
 import { PLAN_LIMITS } from '@/Backend/queries';

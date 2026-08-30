@@ -3,22 +3,22 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/Frontend/components/ui/dialog';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
 import { fetchUserProperties, deleteProperty, updatePropertyStatus } from '@/Backend/queries';
-import { formatPrice } from '@/Frontend/utils';
+import { formatPrice } from '@/utils';
 import {
   Plus, Pencil, Trash2, Eye, Home, MapPin, BedDouble, Bath,
   Loader2, CheckCircle2, ExternalLink, MoreVertical, AlertCircle,
   ArrowRightCircle,
 } from 'lucide-react';
-import type { Property } from '@/Frontend/types';
+import type { Property } from '@/types';
 
 export default function MyPropertiesPage() {
   const { user } = useAuth();

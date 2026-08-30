@@ -3,15 +3,15 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/Frontend/components/ui/tabs';
-import { Avatar, AvatarFallback, AvatarImage } from '@/Frontend/components/ui/avatar';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
 import {
   fetchAppointments,
   fetchIncomingAppointments,

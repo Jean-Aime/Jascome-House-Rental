@@ -1,8 +1,8 @@
 'use client';
 
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { Card, CardContent } from '@/components/ui/card';
 import { Building2, Target, Eye, Heart, Users, ShieldCheck, TrendingUp, Globe } from 'lucide-react';
 
 const values = [

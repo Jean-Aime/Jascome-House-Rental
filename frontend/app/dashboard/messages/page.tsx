@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent, CardHeader } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/Frontend/components/ui/avatar';
-import { Input } from '@/Frontend/components/ui/input';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { useAuth } from '@/Frontend/contexts/auth-context';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/contexts/auth-context';
 import { fetchConversations, fetchMessageReplies, sendMessageReply, markMessageRead } from '@/Backend/queries';
 import { Send, Search, MessageSquare, Loader2, Inbox } from 'lucide-react';
 

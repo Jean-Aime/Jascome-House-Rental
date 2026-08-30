@@ -9,7 +9,7 @@ const nextConfig = {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@': path.resolve(__dirname),
-      '@/Backend': path.resolve(__dirname, '../backend/Backend'),
+      '@/Backend': path.resolve(__dirname, '../backend'),
       '@/lib': path.resolve(__dirname, '../backend/lib'),
     };
     return config;

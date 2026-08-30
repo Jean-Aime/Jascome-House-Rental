@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { useAuth } from '@/Frontend/contexts/auth-context';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/contexts/auth-context';
 import { fetchUserAnalytics } from '@/Backend/queries';
 import { Eye, Heart, MessageSquare, Calendar, TrendingUp, BarChart3, ArrowUpRight, ArrowDownRight, Percent, Clock } from 'lucide-react';
 

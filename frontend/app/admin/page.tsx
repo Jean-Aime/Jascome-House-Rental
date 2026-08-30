@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { AdminShell } from '@/Frontend/components/admin/admin-shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
+import { AdminShell } from '@/components/admin/admin-shell';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { fetchAdminStats, fetchAdminVerifications, fetchAdminUsers } from '@/Backend/queries';
 import { Users, Home, Building2, ShieldCheck, TrendingUp, FileText, UserCheck, ArrowUpRight } from 'lucide-react';
 

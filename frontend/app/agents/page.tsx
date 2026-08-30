@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { Button } from '@/Frontend/components/ui/button';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Input } from '@/Frontend/components/ui/input';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 import { fetchAgentsPaginated } from '@/Backend/queries';
-import { Pagination } from '@/Frontend/components/ui/pagination';
+import { Pagination } from '@/components/ui/pagination';
 import { agents as fallbackAgents } from '@/Backend/data';
-import type { Agent } from '@/Frontend/types';
+import type { Agent } from '@/types';
 import Link from 'next/link';
 import { Search, Star, CheckCircle2, Phone, Mail, Award } from 'lucide-react';
 

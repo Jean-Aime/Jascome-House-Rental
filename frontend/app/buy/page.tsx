@@ -2,25 +2,25 @@
 
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { PropertyCard } from '@/Frontend/components/site/property-card';
-import { Button } from '@/Frontend/components/ui/button';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Slider } from '@/Frontend/components/ui/slider';
-import { Switch } from '@/Frontend/components/ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Frontend/components/ui/select';
-import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/Frontend/components/ui/sheet';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { PropertyCard } from '@/components/site/property-card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
+import { Switch } from '@/components/ui/switch';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { propertyTypes, districts } from '@/Backend/data';
-import { formatPrice } from '@/Frontend/utils';
+import { formatPrice } from '@/utils';
 import { fetchPropertiesPaginated } from '@/Backend/queries';
-import type { Property } from '@/Frontend/types';
-import { Pagination } from '@/Frontend/components/ui/pagination';
+import type { Property } from '@/types';
+import { Pagination } from '@/components/ui/pagination';
 import { SlidersHorizontal, Map as MapIcon, LayoutGrid, X, Search, Home, Loader2 } from 'lucide-react';
 import dynamic from 'next/dynamic';
-const PropertyMap = dynamic(() => import('@/Frontend/components/map/property-map'), { ssr: false, loading: () => <div className="h-[600px] rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse" /> });
+const PropertyMap = dynamic(() => import('@/components/map/property-map'), { ssr: false, loading: () => <div className="h-[600px] rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse" /> });
 
 const sortOptions = [
   { value: 'newest', label: 'Newest First' },

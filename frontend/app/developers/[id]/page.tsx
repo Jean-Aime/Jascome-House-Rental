@@ -2,27 +2,27 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { PropertyCard } from '@/Frontend/components/site/property-card';
-import { Button } from '@/Frontend/components/ui/button';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Separator } from '@/Frontend/components/ui/separator';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Textarea } from '@/Frontend/components/ui/textarea';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/Frontend/components/ui/dialog';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { PropertyCard } from '@/components/site/property-card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
 import {
   fetchDeveloperById,
   fetchDeveloperProperties,
   createConversation,
 } from '@/Backend/queries';
 import { properties as fallbackProperties, developers as fallbackDevelopers } from '@/Backend/data';
-import { formatPrice } from '@/Frontend/utils';
-import type { Property, Developer } from '@/Frontend/types';
+import { formatPrice } from '@/utils';
+import type { Property, Developer } from '@/types';
 import {
   CheckCircle2, Building2, Globe, Mail, Phone, MapPin,
   Home, ExternalLink, MessageSquare, Loader2, Send,

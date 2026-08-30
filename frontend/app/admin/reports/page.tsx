@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { AdminShell } from '@/Frontend/components/admin/admin-shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { Badge } from '@/Frontend/components/ui/badge';
+import { AdminShell } from '@/components/admin/admin-shell';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
 import { fetchAdminStats, fetchAdminProperties } from '@/Backend/queries';
-import { formatPrice } from '@/Frontend/utils';
+import { formatPrice } from '@/utils';
 import { TrendingUp, Home, Users, DollarSign, BarChart3, MapPin } from 'lucide-react';
 
 export default function AdminReportsPage() {

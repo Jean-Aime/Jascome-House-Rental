@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@/Backend/*": ["../backend/Backend/*"],
+      "@/Backend/*": ["../backend/*"],
       "@/lib/*": ["../backend/lib/*"]
     }
   },

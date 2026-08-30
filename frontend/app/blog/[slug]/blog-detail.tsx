@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Button } from '@/Frontend/components/ui/button';
-import { timeAgo } from '@/Frontend/utils';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { timeAgo } from '@/utils';
 import { Calendar, ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 
 interface BlogPost {

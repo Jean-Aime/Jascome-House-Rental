@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Building2, Mail, ArrowRight, CheckCircle2, RefreshCw } from 'lucide-react';
-import { Button } from '@/Frontend/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { supabase } from '@/Backend/supabase';
 

@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Button } from '@/Frontend/components/ui/button';
-import { Badge } from '@/Frontend/components/ui/badge';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { fetchDevelopersPaginated } from '@/Backend/queries';
-import { Pagination } from '@/Frontend/components/ui/pagination';
+import { Pagination } from '@/components/ui/pagination';
 import { developers as fallbackDevelopers } from '@/Backend/data';
-import type { Developer } from '@/Frontend/types';
+import type { Developer } from '@/types';
 import Link from 'next/link';
 import { Building2, CheckCircle2, ExternalLink } from 'lucide-react';
 

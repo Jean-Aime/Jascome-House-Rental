@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { AdminShell } from '@/Frontend/components/admin/admin-shell';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Frontend/components/ui/select';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { AdminShell } from '@/components/admin/admin-shell';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 import { fetchContactsPaginated, updateContactStatus } from '@/Backend/queries';
-import { Pagination } from '@/Frontend/components/ui/pagination';
+import { Pagination } from '@/components/ui/pagination';
 import { Mail, Phone, Clock, CheckCircle2, Archive, Loader2, MessageSquare } from 'lucide-react';
 
 interface ContactRow {

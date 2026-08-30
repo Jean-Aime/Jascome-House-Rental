@@ -2,15 +2,15 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Button } from '@/Frontend/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/Frontend/components/ui/tabs';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useNotifications } from '@/Frontend/hooks/use-notifications';
-import { timeAgo } from '@/Frontend/utils';
-import type { Notification } from '@/Frontend/types';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/contexts/auth-context';
+import { useNotifications } from '@/hooks/use-notifications';
+import { timeAgo } from '@/utils';
+import type { Notification } from '@/types';
 import {
   Bell,
   BellOff,

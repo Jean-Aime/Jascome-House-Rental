@@ -3,19 +3,19 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { Button } from '@/Frontend/components/ui/button';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Textarea } from '@/Frontend/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/Frontend/components/ui/select';
-import { Checkbox } from '@/Frontend/components/ui/checkbox';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { useAuth } from '@/Frontend/contexts/auth-context';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/contexts/auth-context';
 import { createPropertyListing, uploadPropertyImage } from '@/Backend/queries';
-import { slugify } from '@/Frontend/utils';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { slugify } from '@/utils';
+import { useToast } from '@/hooks/use-toast';
 import { Upload, X, ArrowRight, Loader2, Users, ShieldCheck, BarChart3, DollarSign, Lock } from 'lucide-react';
 
 const benefits = [

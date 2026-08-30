@@ -3,25 +3,25 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Navbar } from '@/Frontend/components/site/navbar';
-import { Footer } from '@/Frontend/components/site/footer';
-import { PropertyCard } from '@/Frontend/components/site/property-card';
-import { Button } from '@/Frontend/components/ui/button';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Separator } from '@/Frontend/components/ui/separator';
-import { Avatar, AvatarFallback, AvatarImage } from '@/Frontend/components/ui/avatar';
-import { Input } from '@/Frontend/components/ui/input';
-import { Label } from '@/Frontend/components/ui/label';
-import { Textarea } from '@/Frontend/components/ui/textarea';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/Frontend/components/ui/dialog';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/Frontend/components/ui/tabs';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { Navbar } from '@/components/site/navbar';
+import { Footer } from '@/components/site/footer';
+import { PropertyCard } from '@/components/site/property-card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
 import { fetchAgentById, fetchAgentProperties, createConversation, fetchAgentReviews, submitAgentReview, fetchAgentById as fetchAgentFallback } from '@/Backend/queries';
 import { getAgentById, agents as fallbackAgents, properties as fallbackProperties } from '@/Backend/data';
-import { formatPrice } from '@/Frontend/utils';
-import type { Property, Agent } from '@/Frontend/types';
+import { formatPrice } from '@/utils';
+import type { Property, Agent } from '@/types';
 import {
   Star, CheckCircle2, Phone, Mail, MapPin, Calendar, Award, Home,
   Building2, Shield, MessageSquare, Globe, Clock, ChevronLeft,

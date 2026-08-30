@@ -2,15 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { AdminShell } from '@/Frontend/components/admin/admin-shell';
-import { Card, CardContent } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Input } from '@/Frontend/components/ui/input';
-import { Skeleton } from '@/Frontend/components/ui/skeleton';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { AdminShell } from '@/components/admin/admin-shell';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 import { fetchAdminProperties, togglePropertyVerified, deleteProperty } from '@/Backend/queries';
-import { formatPrice } from '@/Frontend/utils';
+import { formatPrice } from '@/utils';
 import { Search, CheckCircle2, XCircle, Trash2, Eye } from 'lucide-react';
 import Link from 'next/link';
 

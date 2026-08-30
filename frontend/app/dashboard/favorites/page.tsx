@@ -3,18 +3,18 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { DashboardShell } from '@/Frontend/components/dashboard/dashboard-shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Frontend/components/ui/card';
-import { Badge } from '@/Frontend/components/ui/badge';
-import { Button } from '@/Frontend/components/ui/button';
-import { Checkbox } from '@/Frontend/components/ui/checkbox';
-import { Separator } from '@/Frontend/components/ui/separator';
+import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Separator } from '@/components/ui/separator';
 import { Heart, Trash2, GitCompareArrows, X, BedDouble, Bath, Maximize, Car, Eye, MapPin, CheckCircle2, Sofa, TreePalm, Waves, Shield } from 'lucide-react';
-import { useAuth } from '@/Frontend/contexts/auth-context';
-import { useToast } from '@/Frontend/hooks/use-toast';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
 import { fetchFavorites, toggleFavorite } from '@/Backend/queries';
-import { formatPrice } from '@/Frontend/utils';
-import type { Property } from '@/Frontend/types';
+import { formatPrice } from '@/utils';
+import type { Property } from '@/types';
 
 export default function FavoritesPage() {
   const { user } = useAuth();
