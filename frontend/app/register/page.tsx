@@ -182,10 +182,16 @@ export default function RegisterPage() {
 
     // No email confirmation — go straight to next step
     if (role === 'buyer') {
+      // Property Owner → go to step 3 (list property) or dashboard
       goToStep(3);
     } else if (role === 'admin') {
       router.push('/admin');
+    } else if (role === 'agent') {
+      router.push('/agent');
+    } else if (role === 'developer') {
+      router.push('/developer');
     } else {
+      // seeker and any other role → dashboard
       router.push('/dashboard');
     }
   };
@@ -230,7 +236,7 @@ export default function RegisterPage() {
     });
     setSubmitting(false);
     if (error) setError(error);
-    else router.push('/dashboard');
+    else router.push('/dashboard/properties');
   };
 
   const toggleAmenity = (a: string) => setAmenities((p) => p.includes(a) ? p.filter((x) => x !== a) : [...p, a]);

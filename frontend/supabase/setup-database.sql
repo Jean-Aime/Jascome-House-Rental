@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS profiles (
   full_name text NOT NULL DEFAULT '',
   email text,
   phone text,
-  role text NOT NULL DEFAULT 'buyer' CHECK (role IN ('buyer', 'agent', 'developer', 'admin')),
+  role text NOT NULL DEFAULT 'buyer' CHECK (role IN ('buyer', 'agent', 'developer', 'admin', 'seeker')),
   avatar_url text,
   bio text,
   verified boolean NOT NULL DEFAULT false,
@@ -463,7 +463,15 @@ CREATE POLICY "select_own_inquiries" ON inquiries FOR SELECT TO authenticated US
 CREATE POLICY "update_own_inquiries" ON inquiries FOR UPDATE TO authenticated USING (auth.uid() = user_id OR auth.uid() = recipient_id) WITH CHECK (auth.uid() = user_id OR auth.uid() = recipient_id);
 
 -- =============================================
--- 5. STORAGE POLICIES
+-- 5. STORAGE BUCKETS
+-- =============================================
+
+-- Create storage buckets (idempotent)
+INSERT INTO storage.buckets (id, name, public) VALUES ('property-images', 'property-images', true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO storage.buckets (id, name, public) VALUES ('documents', 'documents', true) ON CONFLICT (id) DO NOTHING;
+
+-- =============================================
+-- 6. STORAGE POLICIES
 -- =============================================
 
 -- property-images bucket policies
