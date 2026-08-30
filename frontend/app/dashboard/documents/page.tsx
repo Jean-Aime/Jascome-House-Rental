@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchDocuments, uploadDocument } from '@/Backend/queries';
+import { fetchDocuments, uploadDocument } from '@/queries';
 import { FileText, Upload, Download, Eye, Loader2, X, FileCheck } from 'lucide-react';
 
 interface DocItem {

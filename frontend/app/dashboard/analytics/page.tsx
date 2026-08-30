@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/contexts/auth-context';
-import { fetchUserAnalytics } from '@/Backend/queries';
+import { fetchUserAnalytics } from '@/queries';
 import { Eye, Heart, MessageSquare, Calendar, TrendingUp, BarChart3, ArrowUpRight, ArrowDownRight, Percent, Clock } from 'lucide-react';
 
 interface AnalyticsData {

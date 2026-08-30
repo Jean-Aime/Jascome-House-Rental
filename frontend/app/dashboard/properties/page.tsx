@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchUserProperties, deleteProperty, updatePropertyStatus } from '@/Backend/queries';
+import { fetchUserProperties, deleteProperty, updatePropertyStatus } from '@/queries';
 import { formatPrice } from '@/utils';
 import {
   Plus, Pencil, Trash2, Eye, Home, MapPin, BedDouble, Bath,

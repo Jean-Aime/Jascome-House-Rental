@@ -8,8 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchUserSubscription, createCheckoutSession, cancelSubscription } from '@/Backend/queries';
-import type { PlanId, Subscription } from '@/Backend/queries';
+import { fetchUserSubscription, createCheckoutSession, cancelSubscription } from '@/queries';
+import type { PlanId, Subscription } from '@/queries';
 import { Zap, Star, Crown, CheckCircle2, ArrowRight, Loader2, X } from 'lucide-react';
 
 const PLANS = [

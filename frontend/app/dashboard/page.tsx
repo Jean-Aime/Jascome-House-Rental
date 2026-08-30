@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/auth-context';
-import { fetchUserStats, fetchRecentMessages, fetchUpcomingAppointments, fetchUserProperties } from '@/Backend/queries';
+import { fetchUserStats, fetchRecentMessages, fetchUpcomingAppointments, fetchUserProperties } from '@/queries';
 import type { Property } from '@/types';
 import { Home, Eye, Heart, Calendar, MessageSquare, Plus, ArrowRight, Inbox } from 'lucide-react';
 

@@ -19,8 +19,8 @@ import {
   fetchDeveloperById,
   fetchDeveloperProperties,
   createConversation,
-} from '@/Backend/queries';
-import { properties as fallbackProperties, developers as fallbackDevelopers } from '@/Backend/data';
+} from '@/queries';
+import { properties as fallbackProperties, developers as fallbackDevelopers } from '@/data';
 import { formatPrice } from '@/utils';
 import type { Property, Developer } from '@/types';
 import {

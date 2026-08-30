@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchProfile, fetchDocuments, submitVerification, uploadVerificationDocument } from '@/Backend/queries';
+import { fetchProfile, fetchDocuments, submitVerification, uploadVerificationDocument } from '@/queries';
 import { ShieldCheck, CheckCircle2, Clock, XCircle, Upload, Loader2, FileText, AlertCircle } from 'lucide-react';
 
 interface DocItem {

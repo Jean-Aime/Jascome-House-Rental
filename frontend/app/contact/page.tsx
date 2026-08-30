@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { createContactMessage } from '@/Backend/queries';
+import { createContactMessage } from '@/queries';
 import { MapPin, Phone, Mail, Clock, CheckCircle2, Loader2 } from 'lucide-react';
 
 export default function ContactPage() {

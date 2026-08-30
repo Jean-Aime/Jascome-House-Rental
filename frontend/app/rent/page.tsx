@@ -7,8 +7,8 @@ import { PropertyCard } from '@/components/site/property-card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Pagination } from '@/components/ui/pagination';
-import { propertyTypes, districts } from '@/Backend/data';
-import { fetchPropertiesPaginated } from '@/Backend/queries';
+import { propertyTypes, districts } from '@/data';
+import { fetchPropertiesPaginated } from '@/queries';
 import type { Property } from '@/types';
 import { Home, Search, X, Loader2 } from 'lucide-react';
 

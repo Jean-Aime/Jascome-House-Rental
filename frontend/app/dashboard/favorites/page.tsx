@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator';
 import { Heart, Trash2, GitCompareArrows, X, BedDouble, Bath, Maximize, Car, Eye, MapPin, CheckCircle2, Sofa, TreePalm, Waves, Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchFavorites, toggleFavorite } from '@/Backend/queries';
+import { fetchFavorites, toggleFavorite } from '@/queries';
 import { formatPrice } from '@/utils';
 import type { Property } from '@/types';
 

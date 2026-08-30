@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { fetchSiteSettings, updateSiteSettingsBulk } from '@/Backend/queries';
+import { fetchSiteSettings, updateSiteSettingsBulk } from '@/queries';
 import { Save, Loader2, Globe, Shield, Link2 } from 'lucide-react';
 
 export default function AdminSettingsPage() {

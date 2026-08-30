@@ -5,7 +5,7 @@ import { AdminShell } from '@/components/admin/admin-shell';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
-import { fetchAdminStats, fetchAdminProperties } from '@/Backend/queries';
+import { fetchAdminStats, fetchAdminProperties } from '@/queries';
 import { formatPrice } from '@/utils';
 import { TrendingUp, Home, Users, DollarSign, BarChart3, MapPin } from 'lucide-react';
 

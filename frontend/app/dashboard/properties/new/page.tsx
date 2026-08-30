@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { createPropertyListing, uploadPropertyImage } from '@/Backend/queries';
+import { createPropertyListing, uploadPropertyImage } from '@/queries';
 import {
   Home, DollarSign, Bed, MapPin, Camera, CheckCircle2, Upload,
   Loader2, ArrowLeft, ArrowRight, X, Image as ImageIcon,

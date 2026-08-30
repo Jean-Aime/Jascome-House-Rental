@@ -11,9 +11,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchUserSubscription, createCheckoutSession, cancelSubscription } from '@/Backend/queries';
-import type { PlanId, Subscription } from '@/Backend/queries';
-import { PLAN_LIMITS } from '@/Backend/queries';
+import { fetchUserSubscription, createCheckoutSession, cancelSubscription } from '@/queries';
+import type { PlanId, Subscription } from '@/queries';
+import { PLAN_LIMITS } from '@/queries';
 import { Zap, Star, Crown, CheckCircle2, X, ArrowUpRight, Loader2, CreditCard, Calendar, Shield, ExternalLink } from 'lucide-react';
 
 const PLAN_META: Record<PlanId, {

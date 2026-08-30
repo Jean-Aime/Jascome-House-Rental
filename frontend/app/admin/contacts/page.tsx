@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { fetchContactsPaginated, updateContactStatus } from '@/Backend/queries';
+import { fetchContactsPaginated, updateContactStatus } from '@/queries';
 import { Pagination } from '@/components/ui/pagination';
 import { Mail, Phone, Clock, CheckCircle2, Archive, Loader2, MessageSquare } from 'lucide-react';
 

@@ -9,8 +9,8 @@ import { VerifiedAgents } from '@/components/sections/verified-agents';
 import { FeaturedDevelopers } from '@/components/sections/featured-developers';
 import { Testimonials } from '@/components/sections/testimonials';
 import { CTASection } from '@/components/sections/cta-section';
-import { fetchFeaturedProperties, fetchLatestProperties, fetchAgents, fetchDevelopers, fetchTestimonials } from '@/Backend/queries';
-import { properties as fallbackProperties, agents as fallbackAgents, developers as fallbackDevelopers, testimonials as fallbackTestimonials } from '@/Backend/data';
+import { fetchFeaturedProperties, fetchLatestProperties, fetchAgents, fetchDevelopers, fetchTestimonials } from '@/queries';
+import { properties as fallbackProperties, agents as fallbackAgents, developers as fallbackDevelopers, testimonials as fallbackTestimonials } from '@/data';
 
 export default async function Home() {
   let featured = await fetchFeaturedProperties();

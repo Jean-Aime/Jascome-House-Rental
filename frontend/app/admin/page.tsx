@@ -5,7 +5,7 @@ import { AdminShell } from '@/components/admin/admin-shell';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { fetchAdminStats, fetchAdminVerifications, fetchAdminUsers } from '@/Backend/queries';
+import { fetchAdminStats, fetchAdminVerifications, fetchAdminUsers } from '@/queries';
 import { Users, Home, Building2, ShieldCheck, TrendingUp, FileText, UserCheck, ArrowUpRight } from 'lucide-react';
 
 export default function AdminDashboard() {

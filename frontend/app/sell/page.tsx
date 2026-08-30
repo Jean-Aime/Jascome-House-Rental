@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/auth-context';
-import { createPropertyListing, uploadPropertyImage } from '@/Backend/queries';
+import { createPropertyListing, uploadPropertyImage } from '@/queries';
 import { slugify } from '@/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Upload, X, ArrowRight, Loader2, Users, ShieldCheck, BarChart3, DollarSign, Lock } from 'lucide-react';

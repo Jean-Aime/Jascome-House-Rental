@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/auth-context';
-import { supabase } from '@/Backend/supabase';
+import { supabase } from '@/supabase';
 import { Building2, Loader2, Lock } from 'lucide-react';
 
 interface RouteGuardProps {

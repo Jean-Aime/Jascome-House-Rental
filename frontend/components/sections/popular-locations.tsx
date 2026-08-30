@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { locations } from '@/Backend/data';
+import { locations } from '@/data';
 import { MapPin } from 'lucide-react';
 
 export function PopularLocations() {

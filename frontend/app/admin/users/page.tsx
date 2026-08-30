@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { fetchAdminUsers, toggleUserSuspension } from '@/Backend/queries';
+import { fetchAdminUsers, toggleUserSuspension } from '@/queries';
 import { Search, ShieldCheck, Ban, CheckCircle2 } from 'lucide-react';
 
 interface User {

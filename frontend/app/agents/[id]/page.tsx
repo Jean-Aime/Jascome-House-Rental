@@ -18,8 +18,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchAgentById, fetchAgentProperties, createConversation, fetchAgentReviews, submitAgentReview, fetchAgentById as fetchAgentFallback } from '@/Backend/queries';
-import { getAgentById, agents as fallbackAgents, properties as fallbackProperties } from '@/Backend/data';
+import { fetchAgentById, fetchAgentProperties, createConversation, fetchAgentReviews, submitAgentReview, fetchAgentById as fetchAgentFallback } from '@/queries';
+import { getAgentById, agents as fallbackAgents, properties as fallbackProperties } from '@/data';
 import { formatPrice } from '@/utils';
 import type { Property, Agent } from '@/types';
 import {

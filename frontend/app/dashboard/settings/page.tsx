@@ -11,8 +11,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/auth-context';
-import { fetchProfile, updateProfileExtended, deleteAccount } from '@/Backend/queries';
-import { supabase } from '@/Backend/supabase';
+import { fetchProfile, updateProfileExtended, deleteAccount } from '@/queries';
+import { supabase } from '@/supabase';
 import { CheckCircle2, AlertCircle, Loader2, Trash2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 

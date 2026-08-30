@@ -4,8 +4,8 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/contexts/auth-context';
-import { supabase } from '@/Backend/supabase';
-import { createPropertyListing, uploadPropertyImage } from '@/Backend/queries';
+import { supabase } from '@/supabase';
+import { createPropertyListing, uploadPropertyImage } from '@/queries';
 import { slugify } from '@/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -167,7 +167,7 @@ export default function RegisterPage() {
     const userName = fullName || email.split('@')[0];
     const { data: { session } } = await supabase.auth.getSession();
     if (session?.user?.id) {
-      import('@/Backend/queries').then(({ sendEmail, fetchProfile }) => {
+      import('@/queries').then(({ sendEmail, fetchProfile }) => {
         fetchProfile(session.user.id).then((profile) => {
           sendEmail('welcome', {
             to: email,

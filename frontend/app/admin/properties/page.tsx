@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { fetchAdminProperties, togglePropertyVerified, deleteProperty } from '@/Backend/queries';
+import { fetchAdminProperties, togglePropertyVerified, deleteProperty } from '@/queries';
 import { formatPrice } from '@/utils';
 import { Search, CheckCircle2, XCircle, Trash2, Eye } from 'lucide-react';
 import Link from 'next/link';

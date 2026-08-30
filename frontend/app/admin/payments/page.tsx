@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/Backend/supabase';
+import { supabase } from '@/supabase';
 import { formatPrice } from '@/utils';
 import {
   CreditCard, TrendingUp, DollarSign, Receipt, Users, Star,

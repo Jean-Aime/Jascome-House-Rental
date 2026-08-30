@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { supabase } from '@/Backend/supabase';
+import { supabase } from '@/supabase';
 import type { Notification, NotificationType } from '@/types';
 
 interface UseNotificationsOptions {

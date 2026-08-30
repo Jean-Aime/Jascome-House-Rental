@@ -14,8 +14,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
-import { fetchPropertyById, updateProperty, uploadPropertyImage } from '@/Backend/queries';
-import { propertyTypes, districts } from '@/Backend/data';
+import { fetchPropertyById, updateProperty, uploadPropertyImage } from '@/queries';
+import { propertyTypes, districts } from '@/data';
 import { ArrowLeft, Save, Loader2, Upload, X, Trash2, Image as ImageIcon } from 'lucide-react';
 
 const amenityOptions = [

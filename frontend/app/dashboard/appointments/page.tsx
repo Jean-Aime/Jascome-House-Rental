@@ -16,7 +16,7 @@ import {
   fetchAppointments,
   fetchIncomingAppointments,
   updateAppointmentStatus,
-} from '@/Backend/queries';
+} from '@/queries';
 import {
   Calendar, Clock, MapPin, CalendarDays, CheckCircle2, XCircle,
   Loader2, User, Home, MessageSquare,

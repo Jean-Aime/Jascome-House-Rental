@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Building2, Mail, ArrowRight, CheckCircle2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
-import { supabase } from '@/Backend/supabase';
+import { supabase } from '@/supabase';
 
 export default function ConfirmPage() {
   const searchParams = useSearchParams();

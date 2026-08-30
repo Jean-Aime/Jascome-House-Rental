@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/auth-context';
-import { fetchConversations, fetchMessageReplies, sendMessageReply, markMessageRead } from '@/Backend/queries';
+import { fetchConversations, fetchMessageReplies, sendMessageReply, markMessageRead } from '@/queries';
 import { Send, Search, MessageSquare, Loader2, Inbox } from 'lucide-react';
 
 interface Conversation {

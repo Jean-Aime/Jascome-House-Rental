@@ -9,7 +9,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { supabase } from '@/Backend/supabase';
+import { supabase } from '@/supabase';
 import { timeAgo } from '@/utils';
 import { BookOpen, Calendar, ArrowRight, User } from 'lucide-react';
 

@@ -18,8 +18,8 @@ import {
   fetchAllFaqs, createFaq, updateFaq, deleteFaq,
   createTestimonial, deleteTestimonial,
   fetchSiteSettings, updateSiteSettingsBulk,
-} from '@/Backend/queries';
-import { supabase } from '@/Backend/supabase';
+} from '@/queries';
+import { supabase } from '@/supabase';
 import {
   Image as ImageIcon, FileText, HelpCircle, Star, Search, Plus,
   Trash2, Pencil, Loader2, Save, Eye, EyeOff,

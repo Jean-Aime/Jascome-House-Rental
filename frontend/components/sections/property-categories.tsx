@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { propertyTypes } from '@/Backend/data';
+import { propertyTypes } from '@/data';
 import { Building2, Home, Castle, Map, Store, Briefcase, DoorOpen, ArrowRight } from 'lucide-react';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = { Building2, Home, Castle, Map, Store, Briefcase, DoorOpen };
