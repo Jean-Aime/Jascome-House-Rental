@@ -5,7 +5,6 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  transpilePackages: ['backend'],
   webpack: (config) => {
     config.resolve.alias = {
       ...config.resolve.alias,
@@ -13,14 +12,14 @@ const nextConfig = {
       '@/Backend': path.resolve(__dirname, '../backend'),
       '@/lib': path.resolve(__dirname, '../backend/lib'),
     };
-    // Transpile files from ../backend
+    // Transpile files from ../backend using babel-loader (Next.js 13)
     config.module.rules.push({
       test: /\.tsx?$/,
       include: [path.resolve(__dirname, '../backend')],
       use: {
-        loader: 'next/dist/swc-loader',
+        loader: 'babel-loader',
         options: {
-          jsc: { parser: { syntax: 'typescript', tsx: true } },
+          presets: ['next/babel'],
         },
       },
     });
