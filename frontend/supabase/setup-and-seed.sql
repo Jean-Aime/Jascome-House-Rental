@@ -443,8 +443,70 @@ INSERT INTO site_settings (key, value, category, description) VALUES
   ('contact_phone', '"+250 788 000 000"', 'contact', 'Contact phone'),
   ('business_hours', '"Mon-Fri 8:00-17:00, Sat 9:00-13:00"', 'contact', 'Business hours'),
   ('currency', '"RWF"', 'general', 'Default currency')
-ON CONFLICT (key) DO NOTHING;
+
+-- =============================================
+-- STEP 4: CREATE ADMIN USER
+-- Email: admin@rwandaprop.rw
+-- Password: Admin123!
+-- =============================================
+
+-- Insert admin into auth.users with hashed password
+INSERT INTO auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, confirmation_token, recovery_token, raw_app_meta_data, raw_user_meta_data, is_super_admin
+) VALUES (
+  '00000000-0000-0000-0000-000000000000',
+  gen_random_uuid(),
+  'authenticated',
+  'authenticated',
+  'admin@rwandaprop.rw',
+  crypt('Admin123!', gen_salt('bf')),
+  now(),
+  now(),
+  now(),
+  '',
+  '',
+  '{"provider":"email","providers":["email"]}'::jsonb,
+  '{}'::jsonb,
+  false
+)
+ON CONFLICT (email) DO NOTHING;
+
+-- Create admin profile
+INSERT INTO profiles (id, full_name, email, phone, role, verified)
+SELECT id, 'Admin User', 'admin@rwandaprop.rw', '+250 788 000 000', 'admin', true
+FROM auth.users WHERE email = 'admin@rwandaprop.rw'
+ON CONFLICT (id) DO UPDATE SET role = 'admin', verified = true;
+
+-- Demo agent user
+INSERT INTO auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, confirmation_token, recovery_token, raw_app_meta_data, raw_user_meta_data, is_super_admin
+) VALUES (
+  '00000000-0000-0000-0000-000000000000',
+  gen_random_uuid(),
+  'authenticated',
+  'authenticated',
+  'agent@rwandaprop.rw',
+  crypt('Agent123!', gen_salt('bf')),
+  now(),
+  now(),
+  now(),
+  '',
+  '',
+  '{"provider":"email","providers":["email"]}'::jsonb,
+  '{}'::jsonb,
+  false
+)
+ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO profiles (id, full_name, email, phone, role, verified)
+SELECT id, 'Claudine Mukamana', 'agent@rwandaprop.rw', '+250 788 123 456', 'agent', true
+FROM auth.users WHERE email = 'agent@rwandaprop.rw'
+ON CONFLICT (id) DO UPDATE SET role = 'agent', verified = true;
 
 -- =============================================
 -- DONE! Refresh your app at http://localhost:3000
+--
+-- LOGIN CREDENTIALS:
+-- Admin: admin@rwandaprop.rw / Admin123!
+-- Agent: agent@rwandaprop.rw / Agent123!
 -- =============================================
