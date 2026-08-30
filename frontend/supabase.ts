@@ -36,6 +36,6 @@ export const supabase: SupabaseClient = (() => {
   // No-op stub that swallows all chained calls
   const noop: any = () => noop;
   noop.then = () => Promise.resolve({ data: null, error: null });
-  noop.auth = { getUser: async () => ({ data: { user: null }, error: null }) };
+  noop.auth = { getUser: async () => ({ data: { user: null }, error: null }), getSession: async () => ({ data: { session: null }, error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }), signInWithPassword: async () => ({ error: null }), signUp: async () => ({ error: null }), signOut: async () => {} };
   return noop;
 })();
