@@ -17,7 +17,7 @@ import { cn } from '@/utils';
 import {
   Building2, Mail, Lock, User, Eye, EyeOff,
   ArrowRight, ArrowLeft, Home, Briefcase,
-  Users, Phone,
+  Users, Phone, Search,
   CheckCircle2, Upload, X, Loader2, MapPin, Camera,
   DollarSign, Bed, Globe, Calendar,
 } from 'lucide-react';
@@ -27,6 +27,7 @@ const roles = [
   { value: 'buyer', label: 'Property Owner', description: 'I own property and want to list it', icon: Home },
   { value: 'agent', label: 'Real Estate Agent', description: 'I help clients buy, sell, and rent', icon: Briefcase },
   { value: 'developer', label: 'Developer / Company', description: 'I develop or manage properties', icon: Users },
+  { value: 'seeker', label: 'Property Seeker', description: 'I want to buy or rent property', icon: Search },
 ];
 
 const specialtyOptions = ['Residential', 'Commercial', 'Land', 'Luxury', 'Apartments', 'Industrial', 'Retail', 'Mixed Use'];
@@ -182,6 +183,8 @@ export default function RegisterPage() {
     // No email confirmation — go straight to next step
     if (role === 'buyer') {
       goToStep(3);
+    } else if (role === 'admin') {
+      router.push('/admin');
     } else {
       router.push('/dashboard');
     }
@@ -280,6 +283,7 @@ export default function RegisterPage() {
               {currentStep === 2 && role === 'buyer' && "Tell us about yourself"}
               {currentStep === 2 && role === 'agent' && "Set up your agent profile"}
               {currentStep === 2 && role === 'developer' && "Tell us about your company"}
+              {currentStep === 2 && role === 'seeker' && "Create your account"}
               {currentStep === 3 && "List your first property"}
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-300/90 max-w-sm">
@@ -287,6 +291,7 @@ export default function RegisterPage() {
               {currentStep === 2 && role === 'buyer' && "We'll use this to set up your account. You can list property right after."}
               {currentStep === 2 && role === 'agent' && "Your professional details help buyers and sellers find and trust you."}
               {currentStep === 2 && role === 'developer' && "Your company profile will be visible to potential buyers and partners."}
+              {currentStep === 2 && role === 'seeker' && "Browse, inquire, and connect with property owners across Rwanda."}
               {currentStep === 3 && "Add your property details to reach thousands of buyers and renters across Rwanda."}
             </p>
 
@@ -295,7 +300,7 @@ export default function RegisterPage() {
               {stepLabels.map((label, i) => {
                 const isCompleted = i + 1 < currentStep;
                 const isCurrent = i + 1 === currentStep;
-                // Skip step 3 indicator for agents/devs
+                // Skip step 3 indicator for agents/devs/seekers
                 if (i === 2 && role !== 'buyer') return null;
                 return (
                   <div key={i} className="flex items-start gap-4">
@@ -421,11 +426,13 @@ export default function RegisterPage() {
                   {role === 'buyer' && 'Create your account'}
                   {role === 'agent' && 'Agent profile'}
                   {role === 'developer' && 'Company profile'}
+                  {role === 'seeker' && 'Your details'}
                 </h1>
                 <p className="mt-2 text-[15px] text-slate-500">
                   {role === 'buyer' && 'Just a few details and you\'re in.'}
                   {role === 'agent' && 'Set up your professional presence on Rwanda Prop.'}
                   {role === 'developer' && 'Create your company profile to showcase your projects.'}
+                  {role === 'seeker' && 'Create an account to browse, inquire, and connect with property owners.'}
                 </p>
               </div>
 
@@ -531,6 +538,33 @@ export default function RegisterPage() {
                     </div>
                   </div>
                 </>
+              )}
+
+              {/* ══════════ PROPERTY SEEKER ══════════ */}
+              {role === 'seeker' && (
+                <div className="space-y-4">
+                  {sectionTitle(<Search className="h-4 w-4 text-slate-600" />, 'Personal Information')}
+                  <div>
+                    <Label className="text-sm font-medium text-slate-700">Full Name *</Label>
+                    <Input required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="e.g. Alice Uwimana" className={`mt-2 ${inputCls}`} />
+                  </div>
+                  <div>
+                    <Label className="text-sm font-medium text-slate-700">Phone Number</Label>
+                    <div className="relative mt-2">
+                      <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                      <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+250 7XX XXX XXX" className={`pl-11 ${inputCls}`} />
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 p-4">
+                    <p className="text-sm text-blue-700 dark:text-blue-400 font-medium">What you can do as a Property Seeker:</p>
+                    <ul className="mt-2 space-y-1.5 text-sm text-blue-600/80 dark:text-blue-400/80">
+                      <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />Browse and save properties for sale or rent</li>
+                      <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />Send inquiries directly to property owners</li>
+                      <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />Schedule viewing appointments</li>
+                      <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />Get matched with properties that fit your needs</li>
+                    </ul>
+                  </div>
+                </div>
               )}
 
               {/* ══════════ DEVELOPER ══════════ */}

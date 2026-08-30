@@ -12,7 +12,7 @@ import { Building2, Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck } from 'luc
 
 export default function LoginPage() {
   const router = useRouter();
-  const { user, loading: authLoading, signIn } = useAuth();
+  const { user, role, loading: authLoading, signIn } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -20,16 +20,25 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
 
   useEffect(() => {
-    if (!authLoading && user) router.replace('/dashboard');
-  }, [user, authLoading, router]);
+    if (!authLoading && user && role) {
+      const dashboardMap: Record<string, string> = {
+        admin: '/admin',
+        agent: '/agent',
+        developer: '/developer',
+      };
+      router.replace(dashboardMap[role] ?? '/dashboard');
+    }
+  }, [user, role, authLoading, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     const { error } = await signIn(email, password);
-    if (error) { setError(error); setLoading(false); }
-    else { router.push('/dashboard'); }
+    setLoading(false);
+    if (error) { setError(error); }
+    // signIn() already fetched the role and set the rp-role cookie,
+    // so the useEffect watching `role` will handle the redirect.
   };
 
   return (

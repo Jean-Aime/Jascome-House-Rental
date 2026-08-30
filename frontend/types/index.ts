@@ -90,7 +90,7 @@ export interface Testimonial {
   rating: number;
 }
 
-export type UserRole = 'buyer' | 'seller' | 'agent' | 'developer' | 'admin';
+export type UserRole = 'buyer' | 'seller' | 'agent' | 'developer' | 'admin' | 'seeker';
 
 export interface User {
   id: string;

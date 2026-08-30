@@ -317,9 +317,23 @@ export async function createNotification(input: {
 }
 
 export async function fetchAppointments(userId: string) {
-  const { data, error } = await supabase.from('appointments').select('*, properties(title, slug, district, sector, images), profiles!appointments_user_id_fkey(full_name, avatar_url)').eq('user_id', userId).order('date', { ascending: false });
+  const { data, error } = await supabase
+    .from('appointments')
+    .select('*, properties(title, slug, district, sector, images)')
+    .eq('user_id', userId)
+    .order('date', { ascending: false });
   if (error || !data) return [];
-  return data;
+  // Fetch requester profiles separately (avoids FK dependency)
+  const userIds = Array.from(new Set(data.map((a: any) => a.user_id).filter(Boolean)));
+  let profileMap = new Map<string, { full_name: string; avatar_url: string | null; email: string | null }>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await supabase
+      .from('profiles')
+      .select('id, full_name, avatar_url, email')
+      .in('id', userIds);
+    profileMap = new Map((profiles ?? []).map((p: any) => [p.id, p]));
+  }
+  return data.map((a: any) => ({ ...a, profiles: profileMap.get(a.user_id) ?? null }));
 }
 
 // Fetch appointments where the user owns the property (incoming requests)
@@ -329,11 +343,21 @@ export async function fetchIncomingAppointments(userId: string) {
   const propertyIds = userProperties.map((p) => p.id);
   const { data, error } = await supabase
     .from('appointments')
-    .select('*, properties(title, slug, district, sector, images), profiles!appointments_user_id_fkey(full_name, avatar_url, email)')
+    .select('*, properties(title, slug, district, sector, images)')
     .in('property_id', propertyIds)
     .order('date', { ascending: false });
   if (error || !data) return [];
-  return data;
+  // Fetch requester profiles separately (avoids FK dependency)
+  const userIds = Array.from(new Set(data.map((a: any) => a.user_id).filter(Boolean)));
+  let profileMap = new Map<string, { full_name: string; avatar_url: string | null; email: string | null }>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await supabase
+      .from('profiles')
+      .select('id, full_name, avatar_url, email')
+      .in('id', userIds);
+    profileMap = new Map((profiles ?? []).map((p: any) => [p.id, p]));
+  }
+  return data.map((a: any) => ({ ...a, profiles: profileMap.get(a.user_id) ?? null }));
 }
 
 export async function updateAppointmentStatus(

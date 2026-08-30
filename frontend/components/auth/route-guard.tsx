@@ -8,7 +8,7 @@ import { Building2, Loader2, Lock } from 'lucide-react';
 
 interface RouteGuardProps {
   children: ReactNode;
-  requireRole?: 'admin';
+  requireRole?: 'admin' | 'agent' | 'developer' | 'buyer' | 'seeker';
 }
 
 export function RouteGuard({ children, requireRole }: RouteGuardProps) {
@@ -23,14 +23,14 @@ export function RouteGuard({ children, requireRole }: RouteGuardProps) {
       router.replace('/login');
       return;
     }
-    if (requireRole === 'admin') {
+    if (requireRole) {
       supabase
         .from('profiles')
         .select('role')
         .eq('id', user.id)
         .maybeSingle()
         .then(({ data }) => {
-          if (data?.role !== 'admin') {
+          if (data?.role !== requireRole) {
             setRoleDenied(true);
             setCheckingRole(false);
           } else {
@@ -42,7 +42,7 @@ export function RouteGuard({ children, requireRole }: RouteGuardProps) {
     }
   }, [user, loading, router, requireRole]);
 
-  if (loading || (requireRole === 'admin' && checkingRole)) {
+  if (loading || (requireRole && checkingRole)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="text-center">

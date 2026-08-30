@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/auth-context';
+import { useRouter } from 'next/navigation';
 import { fetchUserStats, fetchRecentMessages, fetchUpcomingAppointments, fetchUserProperties } from '@/queries';
 import type { Property } from '@/types';
 import { Home, Eye, Heart, Calendar, MessageSquare, Plus, ArrowRight, Inbox } from 'lucide-react';
@@ -42,7 +43,16 @@ interface UpcomingAppointment {
 }
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, role } = useAuth();
+  const router = useRouter();
+
+  // Safety redirect: if an admin/agent/developer lands here, send them to their dedicated panel
+  useEffect(() => {
+    if (!user || role === null) return; // wait for role to load
+    const panelMap: Record<string, string> = { admin: '/admin', agent: '/agent', developer: '/developer' };
+    if (panelMap[role]) router.replace(panelMap[role]);
+  }, [user, role, router]);
+
   const [stats, setStats] = useState<Stats | null>(null);
   const [messages, setMessages] = useState<RecentMessage[]>([]);
   const [appointments, setAppointments] = useState<UpcomingAppointment[]>([]);
