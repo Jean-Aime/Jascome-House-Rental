@@ -74,7 +74,7 @@ export default function PropertyDetailsPage({ params }: { params: { slug: string
       if (!prop) prop = getPropertyBySlug(slug) ?? null;
       setProperty(prop);
       if (prop) {
-        await trackPropertyView(prop.id);
+        try { await trackPropertyView(prop.id); } catch { /* ignore */ }
         let ag = prop.agentId ? await fetchAgentById(prop.agentId) : null;
         if (!ag) ag = getAgentById(prop.agentId) ?? null;
         setAgent(ag);

@@ -95,6 +95,8 @@ export default function PropertyMap({ properties, height = '400px' }: PropertyMa
       //    This is the critical fix for _leaflet_pos
       requestAnimationFrame(() => {
         try { map.invalidateSize(); } catch {}
+        // Double-invalidate after layout settles to catch late CSS transitions
+        setTimeout(() => { try { map.invalidateSize(); } catch {} }, 300);
       });
 
       mapInstanceRef.current = map;

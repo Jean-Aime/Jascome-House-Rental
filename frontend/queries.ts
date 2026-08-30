@@ -71,14 +71,18 @@ export async function fetchLatestProperties(limit = 6): Promise<Property[]> {
 }
 
 export async function fetchSimilarProperties(property: Property, limit = 3): Promise<Property[]> {
-  const { data, error } = await supabase
-    .from('properties')
-    .select('*')
-    .eq('type', property.type)
-    .neq('id', property.id)
-    .limit(limit);
-  if (error || !data) return [];
-  return data.map(mapPropertyFromDb);
+  try {
+    const { data, error } = await supabase
+      .from('properties')
+      .select('*')
+      .eq('type', property.type)
+      .neq('id', property.id)
+      .limit(limit);
+    if (error || !data) return [];
+    return data.map(mapPropertyFromDb);
+  } catch {
+    return [];
+  }
 }
 
 function mapAgentFromDb(row: Record<string, unknown>): Agent {
@@ -702,7 +706,11 @@ export async function createAppointment(input: {
 }
 
 export async function trackPropertyView(propertyId: string) {
-  await supabase.from('property_analytics').insert({ property_id: propertyId, event_type: 'view' });
+  try {
+    await supabase.from('property_analytics').insert({ property_id: propertyId, event_type: 'view' });
+  } catch {
+    // ignore analytics insert errors
+  }
   try {
     await supabase.rpc('increment_property_views', { property_id: propertyId });
   } catch {
@@ -723,17 +731,24 @@ export async function fetchUserAnalytics(userId: string) {
 
   const propertyIds = properties.map((p) => p.id);
 
-  const [analyticsRes, favRes, aptRes, inqRes] = await Promise.all([
-    supabase.from('property_analytics').select('created_at').in('property_id', propertyIds),
-    supabase.from('favorites').select('property_id').in('property_id', propertyIds),
-    supabase.from('appointments').select('id, date').in('property_id', propertyIds),
-    supabase.from('inquiries').select('id, created_at').in('property_id', propertyIds),
-  ]);
-
-  const analyticsEvents = analyticsRes.data ?? [];
-  const favorites = favRes.data ?? [];
-  const appointments = aptRes.data ?? [];
-  const inquiries = inqRes.data ?? [];
+  let analyticsEvents: { created_at: string }[] = [];
+  let favorites: { property_id: string }[] = [];
+  let appointments: { id: string; date: string }[] = [];
+  let inquiries: { id: string; created_at: string }[] = [];
+  try {
+    const [analyticsRes, favRes, aptRes, inqRes] = await Promise.all([
+      supabase.from('property_analytics').select('created_at').in('property_id', propertyIds),
+      supabase.from('favorites').select('property_id').in('property_id', propertyIds),
+      supabase.from('appointments').select('id, date').in('property_id', propertyIds),
+      supabase.from('inquiries').select('id, created_at').in('property_id', propertyIds),
+    ]);
+    analyticsEvents = analyticsRes.data ?? [];
+    favorites = favRes.data ?? [];
+    appointments = aptRes.data ?? [];
+    inquiries = inqRes.data ?? [];
+  } catch {
+    // Tables may not exist yet — return safe defaults
+  }
 
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const now = new Date();
