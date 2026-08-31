@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from '@/components/ui/sheet';
-import { LayoutDashboard, Users, Home, ShieldCheck, BarChart3, CreditCard, Settings, Building2, Menu, LogOut, FileText, Image as ImageIcon, MessageSquare } from 'lucide-react';
+import { LayoutDashboard, Users, Home, ShieldCheck, BarChart3, CreditCard, Settings, Building2, Menu, LogOut, FileText, Image as ImageIcon, MessageSquare, HardDrive } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useAuth } from '@/contexts/auth-context';
 import { RouteGuard } from '@/components/auth/route-guard';
@@ -20,6 +20,7 @@ const navItems = [
   { href: '/admin/cms', label: 'CMS', icon: FileText },
   { href: '/admin/contacts', label: 'Contacts', icon: MessageSquare },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
+  { href: '/admin/storage', label: 'Storage & RLS', icon: HardDrive },
 ];
 
 export function AdminShell({ children, title, description }: { children: ReactNode; title: string; description?: string }) {
